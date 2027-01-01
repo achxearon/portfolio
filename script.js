@@ -1,6 +1,11 @@
 (() => {
-  const year = document.querySelector("[data-year]");
-  if (year) year.textContent = String(new Date().getFullYear());
+  const year = String(new Date().getFullYear());
+  document.querySelectorAll("[data-year]").forEach((el) => { el.textContent = year; });
+
+  // Reuse the hero planet art in the About section
+  const planet = document.querySelector(".art-top");
+  const copy = document.querySelector(".about-planet pre");
+  if (planet && copy) copy.textContent = planet.textContent;
 
   const items = document.querySelectorAll(".reveal");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -41,20 +46,59 @@
 (() => {
   const title = document.querySelector("#hero-title");
   const out = title && title.querySelector(".swap-b");
-  if (!out || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!out) return;
 
-  const text = out.textContent;
-  const glyphs = "!<>-_\\/[]{}=+*^?#";
+  const name = " </achxearon> ";
+  const glyphs = "!<>-_\\/[]{}=+*^?#01";
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const pick = () => glyphs[Math.floor(Math.random() * glyphs.length)];
   let timer;
-  const decode = () => {
+
+  const start = () => {
     clearInterval(timer);
+
+    // Measure one character, then work out how many fill the headline box
+    const probe = document.createElement("span");
+    probe.textContent = "0".repeat(10);
+    out.replaceChildren(probe);
+    const charWidth = probe.getBoundingClientRect().width / 10 || 10;
+    const lineHeight = parseFloat(getComputedStyle(out).lineHeight) || 20;
+    const cols = Math.max(name.length, Math.floor(out.clientWidth / charWidth));
+    const rows = Math.max(1, Math.floor(out.clientHeight / lineHeight));
+    const mid = Math.floor(rows / 2);
+    const left = Math.floor((cols - name.length) / 2);
+    const grid = Array.from({ length: rows }, () => Array.from({ length: cols }, pick));
+
+    const before = document.createTextNode("");
+    const mark = document.createElement("b");
+    const after = document.createTextNode("");
+    out.replaceChildren(before, mark, after);
+
     let step = 0;
-    timer = setInterval(() => {
-      const done = Math.floor(step++ / 2);
-      out.textContent = [...text].map((c, i) => (i < done ? c : glyphs[Math.floor(Math.random() * glyphs.length)])).join("");
-      if (done >= text.length) clearInterval(timer);
-    }, 28);
+    const draw = () => {
+      const done = still ? name.length : Math.floor(step++ / 2);
+      const lines = grid.map((row) => row.join(""));
+      const line = lines[mid];
+      before.data = [...lines.slice(0, mid), line.slice(0, left)].join("\n");
+      mark.textContent = [...name].map((c, i) => (i < done ? c : pick())).join("");
+      after.data = [line.slice(left + name.length), ...lines.slice(mid + 1)].join("\n");
+
+      // Flicker a small share of the background characters
+      grid.forEach((row) => row.forEach((_, i) => {
+        if (Math.random() < 0.06) row[i] = pick();
+      }));
+    };
+
+    draw();
+    if (!still) timer = setInterval(draw, 60);
   };
-  title.addEventListener("pointerenter", decode);
-  title.addEventListener("focus", decode);
+
+  const stop = () => {
+    if (!title.matches(":hover, :focus")) clearInterval(timer);
+  };
+
+  title.addEventListener("pointerenter", start);
+  title.addEventListener("focus", start);
+  title.addEventListener("pointerleave", stop);
+  title.addEventListener("blur", stop);
 })();

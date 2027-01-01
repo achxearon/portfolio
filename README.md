@@ -17,9 +17,8 @@ https://achxearon.is-a.dev
 
 - Semantic HTML with accessible landmarks, headings, and skip navigation
 - Modern CSS: custom properties, grid, `clamp()`, and reduced-motion support
-- A small amount of vanilla JavaScript for a brief intro sequence, scroll reveals, active navigation, the typed hero name, and a live GitHub contribution calendar
-- Contribution data comes from `github-contributions-api.jogruber.de` and is cached in `sessionStorage` for 10 minutes, with a link-only fallback if the API is unavailable
-- Pixel display type (Silkscreen) paired with Inter, plus the original topographic artwork with a subtle scroll parallax
+- A small amount of vanilla JavaScript for scroll reveals, active navigation, and the headline hover effect
+- DM Mono paired with Manrope, plus ASCII artwork
 - No frameworks, package manager, or build step
 
 ## Structure
@@ -33,7 +32,7 @@ https://achxearon.is-a.dev
 └── assets/
     ├── favicon.svg
     ├── og-image.svg / og-image.png
-    └── project banners + background artwork
+    └── project banners + screenshot
 ```
 
 ## Deployment
