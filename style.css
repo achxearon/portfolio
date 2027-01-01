@@ -171,7 +171,7 @@ img{display:block;max-width:100%}
 .art-sky{color:var(--accent);opacity:.4;margin:56px auto 0}
 .hero h1{position:relative;width:fit-content;cursor:default}
 .swap-a{display:block;transition:opacity .25s,transform .25s}
-.swap-b{position:absolute;inset:0;overflow:hidden;white-space:pre;text-align:center;font:500 clamp(24px,3.4vw,48px)/1.15 var(--mono);letter-spacing:0;color:rgba(240,239,233,.13);opacity:0;pointer-events:none;transition:opacity .25s}
+.swap-b{position:absolute;inset:0;overflow:hidden;white-space:pre;text-align:center;font:500 clamp(32px,5vw,72px)/1.1 var(--mono);letter-spacing:0;color:rgba(240,239,233,.13);opacity:0;pointer-events:none;transition:opacity .25s}
 .swap-b b{font-weight:500;color:var(--accent);background:var(--bg)}
 .hero h1:hover .swap-a,.hero h1:focus .swap-a{opacity:0;transform:translateY(-10px)}
 .hero h1:hover .swap-b,.hero h1:focus .swap-b{opacity:1}
