@@ -57,13 +57,18 @@
   const start = () => {
     clearInterval(timer);
 
+    // Span the whole window so the name sits in the middle of the screen
+    out.style.left = `${-title.getBoundingClientRect().left}px`;
+    out.style.width = `${document.documentElement.clientWidth}px`;
+
     // Measure one character, then work out how many fill the headline box
     const probe = document.createElement("span");
     probe.textContent = "0".repeat(10);
     out.replaceChildren(probe);
     const charWidth = probe.getBoundingClientRect().width / 10 || 10;
     const lineHeight = parseFloat(getComputedStyle(out).lineHeight) || 20;
-    const cols = Math.max(name.length, Math.floor(out.clientWidth / charWidth));
+    let cols = Math.max(name.length, Math.floor(out.clientWidth / charWidth));
+    if ((cols - name.length) % 2) cols -= 1; // equal characters on both sides
     const rows = Math.max(1, Math.floor(out.clientHeight / lineHeight));
     const mid = Math.floor(rows / 2);
     const left = Math.floor((cols - name.length) / 2);
