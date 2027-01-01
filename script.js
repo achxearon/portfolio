@@ -57,10 +57,6 @@
   const start = () => {
     clearInterval(timer);
 
-    // Span the whole window so the name sits in the middle of the screen
-    out.style.left = `${-title.getBoundingClientRect().left}px`;
-    out.style.width = `${document.documentElement.clientWidth}px`;
-
     // Measure one character, then work out how many fill the headline box
     const probe = document.createElement("span");
     probe.textContent = "0".repeat(10);
